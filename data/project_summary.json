@@ -1,0 +1,175 @@
+{
+  "quality": {
+    "raw_rows": 340249,
+    "duplicate_order_rows_removed": 3702,
+    "rows_after_deduplication": 336547,
+    "test_rows_raw": 917,
+    "test_rows_after_deduplication": 900,
+    "rows_after_test_exclusion": 335647,
+    "city_rows_normalized_raw": 102359,
+    "city_rows_normalized_after_dedup": 101238,
+    "utc_timestamp_rows_raw": 102224,
+    "utc_timestamp_rows_after_dedup": 101137,
+    "utc_timestamps_converted_to_ist": 101137,
+    "refund_rows_after_dedup_and_test_exclusion": 10005,
+    "refund_rows_unmatched_to_delivered_order": 0,
+    "delivered_orders_after_cleaning": 316981,
+    "cancelled_rows_excluded": 8661,
+    "delivered_rows_since_launch": 173726,
+    "orders_since_launch": 173726,
+    "night_orders_since_launch": 29343,
+    "day_orders_since_launch": 144383,
+    "store_nights_included_since_launch": 896,
+    "empty_store_nights_included_since_launch": 0,
+    "total_night_store_cost_included_inr": 2060800.0,
+    "unmapped_city_rows_after_normalization": 0
+  },
+  "answers": {
+    "1": {
+      "question": "Delivered orders after cleaning (all 16 weeks)",
+      "answer": "316,981",
+      "query_id": "Q1",
+      "calculation": "COUNT(*) from cleaned delivered-order table, all weeks."
+    },
+    "2": {
+      "question": "Net GMV by city since launch (ranked)",
+      "answer": "Bengaluru: INR 32,123,771.74; Mumbai: INR 29,164,027.49; Gurugram: INR 17,017,372.66; Hyderabad: INR 16,815,852.52",
+      "query_id": "Q2",
+      "calculation": "SUM(GMV - linked refunded GMV) grouped by canonical city, descending."
+    },
+    "3": {
+      "question": "Night-order share since launch",
+      "answer": "16.89% (29,343 of 173,726)",
+      "query_id": "Q3",
+      "calculation": "Night delivered orders 00:00-03:59 IST divided by all delivered orders since launch."
+    },
+    "4": {
+      "question": "Average GMV / AOV: night vs day",
+      "answer": "Night INR 475.08; Day INR 575.30",
+      "query_id": "Q4",
+      "calculation": "AVG(GMV) by IST hour band since launch."
+    },
+    "5": {
+      "question": "On-time delivery: night vs day",
+      "answer": "Night 80.31%; Day 66.58%",
+      "query_id": "Q5",
+      "calculation": "AVG(delivered_minutes <= promised_minutes) by IST hour band."
+    },
+    "6": {
+      "question": "Contribution margin per order: night vs day",
+      "answer": "Night INR -21.52; Day INR 97.17",
+      "query_id": "Q6",
+      "calculation": "SUM(22%*(GMV-discount)+delivery fee-rider-packaging-store cost) / delivered orders; includes every enabled store-night."
+    },
+    "7": {
+      "question": "City with most negative night contribution margin / order",
+      "answer": "Hyderabad: INR -52.14 per night order",
+      "query_id": "Q7",
+      "calculation": "City-night total contribution margin divided by city-night delivered orders; ranked ascending."
+    },
+    "8": {
+      "question": "Night repeat rate",
+      "answer": "85.72% (7,687 of 8,968 night customers)",
+      "query_id": "Q8",
+      "calculation": "Customers with 2+ night orders / customers with at least 1 night order."
+    },
+    "9": {
+      "question": "Refunded GMV as % of GMV: night vs day",
+      "answer": "Night 2.72%; Day 1.81%",
+      "query_id": "Q9",
+      "calculation": "SUM(linked refunded GMV) / SUM(GMV), by IST hour band."
+    },
+    "10": {
+      "question": "Duplicate order rows removed",
+      "answer": "3,702",
+      "query_id": "Q10",
+      "calculation": "COUNT of repeated order_id rows after the first occurrence in raw orders."
+    },
+    "11": {
+      "question": "Raw rows stamped in UTC",
+      "answer": "102,224",
+      "query_id": "Q11",
+      "calculation": "COUNT raw created_at values ending in Z, before cleaning."
+    },
+    "12": {
+      "question": "Night orders per assigned user: free delivery vs control",
+      "answer": "Free 0.747; Control 0.650; Lift 14.85%",
+      "query_id": "Q12",
+      "calculation": "Total night orders in each randomized group / all users assigned to that group; includes zero-order users."
+    }
+  },
+  "night_share_pct": 16.890390615106547,
+  "night_customers": 8968,
+  "night_repeat_customers": 7687,
+  "experiment_lift_pct": 14.854997818945147,
+  "experiment": [
+    {
+      "experiment_group": "control",
+      "assigned_users": 20902,
+      "converted_users": 4426,
+      "conversion": 0.2117500717634676,
+      "night_orders": 13589.0,
+      "orders_per_assigned_user": 0.6501291742416994,
+      "night_gmv": 6448561.05,
+      "contribution_margin": -112991.48461831272,
+      "margin_per_assigned_user": -5.405773831131601,
+      "aov": 474.54272205460296,
+      "margin_per_night_order": -8.314922703533204
+    },
+    {
+      "experiment_group": "free_delivery",
+      "assigned_users": 21098,
+      "converted_users": 4542,
+      "conversion": 0.21528106929566784,
+      "night_orders": 15754.0,
+      "orders_per_assigned_user": 0.74670584889563,
+      "night_gmv": 7491593.21,
+      "contribution_margin": -518521.94498168724,
+      "margin_per_assigned_user": -24.576829319446738,
+      "aov": 475.5359407134696,
+      "margin_per_night_order": -32.9136692257006
+    }
+  ],
+  "experiment_effects": [
+    {
+      "metric": "conversion",
+      "free_delivery": 0.21528106929566784,
+      "control": 0.2117500717634676,
+      "difference": 0.0035309975322002363,
+      "lift_pct": 1.667530736964513,
+      "ci95_low_difference": -0.004307380348424095,
+      "ci95_high_difference": 0.011369375412824567,
+      "p_value": 0.37727803183045366
+    },
+    {
+      "metric": "night_orders_per_assigned_user",
+      "free_delivery": 0.74670584889563,
+      "control": 0.6501291742416994,
+      "difference": 0.0965766746539306,
+      "lift_pct": 14.854997818945158,
+      "ci95_low_difference": 0.06696033469292803,
+      "ci95_high_difference": 0.12619301461493318,
+      "p_value": 1.6609750493178342e-10
+    },
+    {
+      "metric": "margin_per_assigned_user",
+      "free_delivery": -24.576829319446738,
+      "control": -5.405773831131601,
+      "difference": -19.171055488315137,
+      "lift_pct": 354.64035468724046,
+      "ci95_low_difference": -20.499954970243955,
+      "ci95_high_difference": -17.84215600638632,
+      "p_value": 4.880992627371461e-174
+    },
+    {
+      "metric": "night_aov",
+      "free_delivery": 475.53594071346964,
+      "control": 474.54272205460296,
+      "difference": 0.9932186588666809,
+      "lift_pct": 0.20930015627810994,
+      "ci95_low_difference": -4.206556439971016,
+      "ci95_high_difference": 6.192993757704378,
+      "p_value": 0.7081192214413168
+    }
+  ]
+}

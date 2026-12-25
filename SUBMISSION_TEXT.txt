@@ -1,0 +1,3 @@
+Cleaned and analyzed 340,249 raw order rows across 16 weeks, fixing duplicate order IDs, city aliases, mixed UTC/IST timestamps, test orders and linked refund rows.
+Built SQL/Python analysis for all 12 business questions, fully loaded night/day and city-level contribution margins, and a randomized free-delivery experiment readout with confidence intervals, significance and weekly novelty checks.
+Created an interactive Streamlit dashboard with city, hour-band, week and experiment-group filters, order-level drill-down, and a CFO memo recommending a targeted redesign instead of blanket free delivery.
